@@ -1,497 +1,180 @@
 <!DOCTYPE html>
 <html lang="hi">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <meta name="theme-color" content="#0f172a" />
-  <title>Flexi Loan & OD EMI Calculator</title>
-  <link rel="manifest" href="manifest.json" />
-  <style>
-    :root {
-      --primary: #0f172a;
-      --accent: #2563eb;
-      --accent-soft: #eff6ff;
-      --amber-bg: #fffbeb;
-      --amber-border: #f59e0b;
-      --green-bg: #ecfdf5;
-      --green-text: #065f46;
-      --bg: #f1f5f9;
-      --card: #ffffff;
-      --text: #1e293b;
-      --muted: #64748b;
-      --border: #e2e8f0;
-    }
-    * { box-sizing: border-box; margin: 0; padding: 0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; }
-    body { background: var(--bg); color: var(--text); padding-bottom: 30px; }
-    .app-bar {
-      background: linear-gradient(135deg, #0f172a 0%, #1e3a8a 100%);
-      color: #fff;
-      padding: 18px 16px 20px;
-      border-bottom-left-radius: 20px;
-      border-bottom-right-radius: 20px;
-      box-shadow: 0 4px 12px rgba(15, 23, 42, 0.15);
-      position: sticky;
-      top: 0;
-      z-index: 50;
-    }
-    .app-bar h1 { font-size: 18px; font-weight: 700; }
-    .app-bar p { font-size: 12px; color: #cbd5e1; margin-top: 2px; }
-    .tabs {
-      display: flex;
-      background: rgba(255,255,255,0.12);
-      border-radius: 10px;
-      padding: 4px;
-      margin-top: 12px;
-      gap: 4px;
-    }
-    .tab-btn {
-      flex: 1;
-      border: none;
-      background: transparent;
-      color: #e2e8f0;
-      padding: 8px 6px;
-      font-size: 12px;
-      font-weight: 600;
-      border-radius: 8px;
-      cursor: pointer;
-    }
-    .tab-btn.active {
-      background: #ffffff;
-      color: #0f172a;
-      box-shadow: 0 2px 6px rgba(0,0,0,0.15);
-    }
-    .container { max-width: 680px; margin: 0 auto; padding: 14px; }
-    .card {
-      background: var(--card);
-      border-radius: 16px;
-      padding: 16px;
-      margin-bottom: 14px;
-      box-shadow: 0 2px 8px rgba(15, 23, 42, 0.05);
-      border: 1px solid var(--border);
-    }
-    .card-title {
-      font-size: 13px;
-      font-weight: 700;
-      text-transform: uppercase;
-      color: var(--muted);
-      margin-bottom: 12px;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-    }
-    .input-group { margin-bottom: 12px; }
-    .input-group label {
-      display: flex;
-      justify-content: space-between;
-      font-size: 13px;
-      font-weight: 600;
-      margin-bottom: 5px;
-      color: var(--text);
-    }
-    .input-box {
-      width: 100%;
-      padding: 11px 12px;
-      font-size: 16px;
-      font-weight: 700;
-      border-radius: 10px;
-      border: 1.5px solid var(--amber-border);
-      background: var(--amber-bg);
-      color: #92400e;
-      outline: none;
-    }
-    .input-box:focus { border-color: var(--accent); background: #fff; color: var(--primary); }
-    .row-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
-    .presets { display: flex; gap: 6px; flex-wrap: wrap; margin-bottom: 12px; }
-    .preset-chip {
-      background: var(--accent-soft);
-      color: var(--accent);
-      border: 1px solid #bfdbfe;
-      padding: 5px 10px;
-      border-radius: 20px;
-      font-size: 12px;
-      font-weight: 600;
-      cursor: pointer;
-    }
-    .result-hero {
-      background: linear-gradient(135deg, #0f172a 0%, #1e293b 100%);
-      color: #fff;
-      border-radius: 16px;
-      padding: 16px;
-      margin-bottom: 14px;
-    }
-    .hero-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
-    .hero-box {
-      background: rgba(255,255,255,0.08);
-      border: 1px solid rgba(255,255,255,0.12);
-      border-radius: 12px;
-      padding: 12px;
-    }
-    .hero-box.highlight { background: rgba(16, 185, 129, 0.18); border-color: rgba(16, 185, 129, 0.45); }
-    .hero-lbl { font-size: 11px; color: #cbd5e1; }
-    .hero-val { font-size: 20px; font-weight: 800; color: #fff; margin-top: 4px; }
-    .hero-box.highlight .hero-val { color: #6ee7b7; }
-    .hero-sub { font-size: 10px; color: #94a3b8; margin-top: 2px; }
-    .metric-row {
-      display: flex;
-      justify-content: space-between;
-      padding: 9px 0;
-      border-bottom: 1px dashed var(--border);
-      font-size: 13px;
-    }
-    .metric-row:last-child { border-bottom: none; }
-    .metric-row strong { font-weight: 700; color: var(--primary); }
-    .badge-green {
-      background: var(--green-bg);
-      color: var(--green-text);
-      padding: 2px 8px;
-      border-radius: 6px;
-      font-weight: 700;
-      font-size: 12px;
-    }
-    .btn-row { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 12px; }
-    .btn {
-      padding: 12px 10px;
-      border: none;
-      border-radius: 12px;
-      font-size: 13px;
-      font-weight: 700;
-      cursor: pointer;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      gap: 6px;
-    }
-    .btn-wa { background: #16a34a; color: #fff; }
-    .btn-pdf { background: #2563eb; color: #fff; }
-    .table-wrap { overflow-x: auto; }
-    table { width: 100%; border-collapse: collapse; font-size: 12px; }
-    th { background: #f8fafc; color: var(--muted); font-weight: 700; text-align: right; padding: 8px 6px; border-bottom: 1px solid var(--border); }
-    th:first-child, td:first-child { text-align: center; }
-    td { padding: 8px 6px; text-align: right; border-bottom: 1px solid #f1f5f9; }
-    .phase-tag { font-size: 10px; padding: 2px 6px; border-radius: 4px; font-weight: 600; }
-    .p1 { background: #fef3c7; color: #92400e; }
-    .p2 { background: #dbeafe; color: #1e40af; }
-    .disclaimer {
-      font-size: 11px;
-      color: var(--muted);
-      text-align: center;
-      padding: 10px 14px;
-      line-height: 1.5;
-    }
-    .hidden { display: none; }
-    #toast {
-      position: fixed; bottom: 20px; left: 50%; transform: translateX(-50%);
-      background: #0f172a; color: #fff; padding: 10px 18px; border-radius: 25px;
-      font-size: 13px; font-weight: 600; opacity: 0; transition: 0.3s; pointer-events: none; z-index: 100;
-    }
-    #toast.show { opacity: 1; }
-  </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
+<meta name="theme-color" content="#0f172a">
+<title>Flexi Loan & OD Calculator</title>
+<link rel="manifest" href="manifest.json">
+<style>
+*{box-sizing:border-box;margin:0;padding:0;font-family:sans-serif}
+body{background:#f1f5f9;color:#1e293b;padding-bottom:24px}
+.top{background:#0f172a;color:#fff;padding:16px;border-radius:0 0 18px 18px}
+.top h1{font-size:18px}
+.tabs{display:flex;gap:6px;margin-top:10px;background:rgba(255,255,255,.15);padding:4px;border-radius:10px}
+.tab{flex:1;padding:8px;border:none;border-radius:8px;background:transparent;color:#fff;font-weight:700;font-size:12px}
+.tab.on{background:#fff;color:#0f172a}
+.wrap{padding:12px;max-width:600px;margin:auto}
+.card{background:#fff;border-radius:14px;padding:14px;margin-bottom:12px;border:1px solid #e2e8f0}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:10px}
+label{display:block;font-size:12px;font-weight:700;margin-bottom:4px;color:#475569}
+input{width:100%;padding:10px;font-size:16px;font-weight:700;border:1.5px solid #f59e0b;background:#fffbeb;color:#92400e;border-radius:8px}
+.chips{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:10px}
+.chip{background:#eff6ff;color:#2563eb;border:1px solid #bfdbfe;padding:5px 10px;border-radius:16px;font-size:12px;font-weight:700}
+.hero{background:#1e293b;color:#fff;border-radius:14px;padding:14px;margin-bottom:12px;display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.hbox{background:rgba(255,255,255,.08);padding:10px;border-radius:10px}
+.hbox.g{background:rgba(16,185,129,.2);border:1px solid #10b981}
+.hlbl{font-size:11px;color:#cbd5e1}
+.hval{font-size:19px;font-weight:800;margin-top:3px}
+.mrow{display:flex;justify-content:space-between;padding:8px 0;border-bottom:1px dashed #e2e8f0;font-size:13px}
+.btns{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:10px}
+.btn{padding:12px;border:none;border-radius:10px;color:#fff;font-weight:700;font-size:13px}
+table{width:100%;border-collapse:collapse;font-size:12px;margin-top:6px}
+th,td{padding:7px 4px;border-bottom:1px solid #f1f5f9;text-align:right}
+th:first-child,td:first-child{text-align:center}
+.hide{display:none}
+</style>
 </head>
 <body>
-  <div class="app-bar">
-    <h1>Flexi Loan & OD EMI Calculator</h1>
-    <p>Hybrid (Interest-Only + EMI) • Dropline OD • Flat vs Reducing</p>
-    <div class="tabs">
-      <button type="button" class="tab-btn active" id="tabHybrid">Flexi Hybrid (3+6)</button>
-      <button type="button" class="tab-btn" id="tabDropline">Dropline OD</button>
+<div class="top">
+  <h1>Flexi Loan & OD Calculator <span style="font-size:11px;color:#4ade80">● LIVE</span></h1>
+  <div class="tabs">
+    <button type="button" class="tab on" id="t1" onclick="setMode('h')">Flexi Hybrid</button>
+    <button type="button" class="tab" id="t2" onclick="setMode('d')">Dropline OD</button>
+  </div>
+</div>
+
+<div class="wrap">
+  <div class="card">
+    <div class="chips" id="presets">
+      <button type="button" class="chip" onclick="setPlan(3,6)">3+6 Plan</button>
+      <button type="button" class="chip" onclick="setPlan(2,6)">2+6 Plan</button>
+      <button type="button" class="chip" onclick="setPlan(2,5)">2+5 Plan</button>
+      <button type="button" class="chip" onclick="setPlan(1,4)">1+4 Plan</button>
+    </div>
+    <div style="margin-bottom:10px">
+      <label>कस्टमर का नाम</label>
+      <input type="text" id="cname" style="background:#f8fafc;border-color:#cbd5e1;color:#0f172a" placeholder="नाम लिखें" oninput="calc()">
+    </div>
+    <div class="row">
+      <div><label>लोन अमाउंट (₹)</label><input type="number" id="amt" value="1000000" oninput="calc()"></div>
+      <div><label>रिड्यूसिंग दर (%)</label><input type="number" id="rt" value="14" step="0.25" oninput="calc()"></div>
+    </div>
+    <div class="row" id="hBox">
+      <div><label>Phase 1 (सिर्फ ब्याज - वर्ष)</label><input type="number" id="y1" value="3" oninput="calc()"></div>
+      <div><label>Phase 2 (EMI - वर्ष)</label><input type="number" id="y2" value="6" oninput="calc()"></div>
+    </div>
+    <div id="dBox" class="hide" style="margin-bottom:10px">
+      <label>Dropline OD टेन्योर (वर्ष)</label><input type="number" id="dy" value="8" oninput="calc()">
+    </div>
+    <div class="row" style="margin-bottom:0">
+      <div><label>Processing Fee (%)</label><input type="number" id="pf" value="2" step="0.25" oninput="calc()"></div>
+      <div><label>सालाना AMC (%)</label><input type="number" id="amc" value="0.25" step="0.05" oninput="calc()"></div>
     </div>
   </div>
 
-  <div class="container">
-    <div class="card">
-      <div class="card-title">
-        <span>कस्टमर लोन डिटेल्स डालें</span>
-        <span style="color:#d97706; font-size:11px;">● Editable</span>
-      </div>
-
-      <div id="presetRow" class="presets">
-        <button type="button" class="preset-chip" data-y1="3" data-y2="6">3 + 6 Plan</button>
-        <button type="button" class="preset-chip" data-y1="2" data-y2="6">2 + 6 Plan</button>
-        <button type="button" class="preset-chip" data-y1="2" data-y2="5">2 + 5 Plan</button>
-        <button type="button" class="preset-chip" data-y1="1" data-y2="4">1 + 4 Plan</button>
-      </div>
-
-      <div class="input-group">
-        <label>कस्टमर का नाम (Customer Name - PDF Quote के लिए)</label>
-        <input type="text" id="custName" class="input-box" style="background:#f8fafc; border-color:#cbd5e1; color:#0f172a; font-weight:600;" placeholder="जैसे: राजेश शर्मा" />
-      </div>
-
-      <div class="row-2">
-        <div class="input-group">
-          <label>लोन अमाउंट (₹)</label>
-          <input type="number" id="amount" class="input-box" value="1000000" step="10000" />
-        </div>
-        <div class="input-group">
-          <label>रिड्यूसिंग दर (% p.a.)</label>
-          <input type="number" id="rate" class="input-box" value="14" step="0.25" />
-        </div>
-      </div>
-
-      <div id="hybridInputs" class="row-2">
-        <div class="input-group">
-          <label>Phase 1 (सिर्फ ब्याज - वर्ष)</label>
-          <input type="number" id="ioYears" class="input-box" value="3" min="0" max="10" />
-        </div>
-        <div class="input-group">
-          <label>Phase 2 (EMI - वर्ष)</label>
-          <input type="number" id="emiYears" class="input-box" value="6" min="1" max="15" />
-        </div>
-      </div>
-
-      <div id="droplineInputs" class="input-group hidden">
-        <label>कुल Dropline OD टेन्योर (वर्षों में)</label>
-        <input type="number" id="dlYears" class="input-box" value="8" min="1" max="15" />
-      </div>
-
-      <div class="row-2">
-        <div class="input-group" style="margin-bottom:0;">
-          <label>Processing Fee (%)</label>
-          <input type="number" id="pfRate" class="input-box" value="2.00" step="0.25" />
-        </div>
-        <div class="input-group" style="margin-bottom:0;">
-          <label>सालाना AMC (%)</label>
-          <input type="number" id="amcRate" class="input-box" value="0.25" step="0.05" />
-        </div>
-      </div>
+  <div class="hero">
+    <div class="hbox g">
+      <div class="hlbl" id="l1">Phase 1 EMI (सिर्फ ब्याज)</div>
+      <div class="hval" id="v1">₹0</div>
     </div>
-
-    <div class="result-hero">
-      <div class="hero-grid" id="hybridHero">
-        <div class="hero-box highlight">
-          <div class="hero-lbl" id="lblP1">Phase 1 EMI (पहले 3 साल)</div>
-          <div class="hero-val" id="valP1">₹11,667</div>
-          <div class="hero-sub">केवल ब्याज (Interest Only)</div>
-        </div>
-        <div class="hero-box">
-          <div class="hero-lbl" id="lblP2">Phase 2 EMI (अगले 6 साल)</div>
-          <div class="hero-val" id="valP2">₹20,606</div>
-          <div class="hero-sub">मूलधन + ब्याज (Principal + Int)</div>
-        </div>
-      </div>
-
-      <div class="hero-grid hidden" id="droplineHero">
-        <div class="hero-box highlight">
-          <div class="hero-lbl">पहले महीने की किस्त (1st Month)</div>
-          <div class="hero-val" id="valDlFirst">₹22,083</div>
-          <div class="hero-sub">Fixed Principal + Max Interest</div>
-        </div>
-        <div class="hero-box">
-          <div class="hero-lbl">आखिरी महीने की किस्त (Last Month)</div>
-          <div class="hero-val" id="valDlLast">₹10,538</div>
-          <div class="hero-sub">हर महीने किस्त घटती जाएगी</div>
-        </div>
-      </div>
-    </div>
-
-    <div class="card">
-      <div class="card-title"><span>पूरा विश्लेषण (Flat vs Reducing & Cost)</span></div>
-      <div class="metric-row">
-        <span>सामान्य टर्म लोन EMI (तुलना के लिए)</span>
-        <strong id="valNormalEmi">₹16,334 / माह</strong>
-      </div>
-      <div class="metric-row" id="rowSaving">
-        <span>शुरुआती वर्षों में मासिक कैश-फ्लो बचत</span>
-        <span class="badge-green" id="valSaving">₹4,667 / माह कम</span>
-      </div>
-      <div class="metric-row">
-        <span>रिड्यूसिंग ब्याज दर (Reducing Rate)</span>
-        <strong id="valRedRate">14.00% p.a.</strong>
-      </div>
-      <div class="metric-row">
-        <span>समतुल्य फ्लैट रेट (Equivalent Flat Rate)</span>
-        <span class="badge-green" id="valFlatRate">10.04% p.a.</span>
-      </div>
-      <div class="metric-row">
-        <span>कुल ब्याज भुगतान (Total Interest)</span>
-        <strong id="valTotInt">₹9,03,632</strong>
-      </div>
-      <div class="metric-row">
-        <span>प्रोसेसिंग फीस + कुल AMC (अनुमानित)</span>
-        <strong id="valFees">₹42,500</strong>
-      </div>
-      <div class="metric-row">
-        <span>कुल रीपेमेंट (मूलधन + ब्याज)</span>
-        <strong id="valTotPay">₹19,03,632</strong>
-      </div>
-
-      <div class="btn-row">
-        <button type="button" class="btn btn-wa" id="btnWa">📲 WhatsApp Pitch</button>
-        <button type="button" class="btn btn-pdf" id="btnPdf">📥 Download PDF Quote</button>
-      </div>
-    </div>
-
-    <div class="card">
-      <div class="card-title"><span>साल-दर-साल रीपेमेंट चार्ट (Year-by-Year)</span></div>
-      <div class="table-wrap">
-        <table>
-          <thead>
-            <tr>
-              <th>वर्ष</th>
-              <th style="text-align:center;">फेज</th>
-              <th>मासिक किस्त</th>
-              <th>सालाना ब्याज</th>
-              <th>बकाया मूलधन</th>
-            </tr>
-          </thead>
-          <tbody id="scheduleBody"></tbody>
-        </table>
-      </div>
-    </div>
-
-    <div class="disclaimer">
-      <strong>Disclaimer:</strong> यह कैलकुलेटर केवल वित्तीय अनुमान और ग्राहक की समझ के लिए बनाया गया है। वास्तविक EMI, ब्याज दर, प्रोसेसिंग फीस और शर्तें संबंधित बैंक या NBFC की नीतियों के अनुसार भिन्न हो सकती हैं।
+    <div class="hbox">
+      <div class="hlbl" id="l2">Phase 2 EMI (मूलधन+ब्याज)</div>
+      <div class="hval" id="v2">₹0</div>
     </div>
   </div>
 
-  <div id="toast">कस्टमर पिच कॉपी हो गई! WhatsApp पर Paste करें।</div>
+  <div class="card">
+    <div class="mrow"><span>सामान्य टर्म लोन EMI</span><strong id="nEmi">₹0</strong></div>
+    <div class="mrow" id="savRow"><span>शुरुआती मासिक बचत</span><strong style="color:#059669" id="sav">₹0</strong></div>
+    <div class="mrow"><span>समतुल्य फ्लैट रेट (Flat Rate)</span><strong style="color:#059669" id="flt">0%</strong></div>
+    <div class="mrow"><span>कुल ब्याज (Total Interest)</span><strong id="tInt">₹0</strong></div>
+    <div class="mrow"><span>Processing Fee + AMC</span><strong id="tFee">₹0</strong></div>
+    <div class="mrow"><span>कुल रीपेमेंट</span><strong id="tPay">₹0</strong></div>
+    <div class="btns">
+      <button type="button" class="btn" style="background:#16a34a" onclick="waShare()">📲 WhatsApp</button>
+      <button type="button" class="btn" style="background:#2563eb" onclick="copyAll()">📋 Copy Quote</button>
+    </div>
+  </div>
 
-  <script>
-    var currentMode = 'hybrid';
-    var lastSummaryText = '';
-    var scheduleRowsData = [];
+  <div class="card">
+    <label>साल-दर-साल रीपेमेंट चार्ट</label>
+    <table>
+      <thead><tr><th>वर्ष</th><th>फेज</th><th>किस्त/माह</th><th>सालाना ब्याज</th><th>बकाया</th></tr></thead>
+      <tbody id="tb"></tbody>
+    </table>
+  </div>
+</div>
 
-    function fmtINR(num) {
-      return '₹' + Math.round(num).toLocaleString('en-IN');
+<script>
+var mode='h', msg='';
+function f(n){return '₹'+Math.round(n).toLocaleString('en-IN')}
+function setMode(m){
+  mode=m;
+  document.getElementById('t1').className=m=='h'?'tab on':'tab';
+  document.getElementById('t2').className=m=='d'?'tab on':'tab';
+  document.getElementById('hBox').className=m=='h'?'row':'hide';
+  document.getElementById('presets').className=m=='h'?'chips':'hide';
+  document.getElementById('dBox').className=m=='d'?'':'hide';
+  document.getElementById('savRow').className=m=='h'?'mrow':'hide';
+  calc();
+}
+function setPlan(a,b){document.getElementById('y1').value=a;document.getElementById('y2').value=b;calc()}
+function pmt(r,n,p){if(n<=0)return 0;if(r==0)return p/n;var x=Math.pow(1+r,n);return p*r*x/(x-1)}
+function calc(){
+  var P=+document.getElementById('amt').value||0;
+  var R=+document.getElementById('rt').value||0;
+  var pf=+document.getElementById('pf').value||0;
+  var amc=+document.getElementById('amc').value||0;
+  var cn=document.getElementById('cname').value.trim();
+  var r=R/1200, totY=0, totI=0, rows='';
+  if(mode=='h'){
+    var a=Math.max(0,parseInt(document.getElementById('y1').value)||0);
+    var b=Math.max(1,parseInt(document.getElementById('y2').value)||1);
+    totY=a+b;
+    var e1=P*r, e2=pmt(r,b*12,P), ne=pmt(r,totY*12,P);
+    document.getElementById('l1').innerText='Phase 1 ('+a+' साल ब्याज)';
+    document.getElementById('v1').innerText=f(e1);
+    document.getElementById('l2').innerText='Phase 2 ('+b+' साल EMI)';
+    document.getElementById('v2').innerText=f(e2);
+    document.getElementById('nEmi').innerText=f(ne);
+    document.getElementById('sav').innerText=f(Math.max(0,ne-e1))+'/माह';
+    var bal=P;
+    for(var y=1;y<=totY;y++){
+      var yi=0, ye=y<=a?e1:e2;
+      for(var m=0;m<12;m++){var mi=bal*r;yi+=mi;if(y>a)bal=Math.max(0,bal-(e2-mi))}
+      totI+=yi;
+      rows+='<tr><td>Yr '+y+'</td><td>'+(y<=a?'Int Only':'EMI')+'</td><td>'+f(ye)+'</td><td>'+f(yi)+'</td><td>'+f(bal)+'</td></tr>';
     }
-    function fmtPDF(num) {
-      return 'Rs. ' + Math.round(num).toLocaleString('en-IN');
+    msg='*Flexi Hybrid ('+a+'+'+b+') Quote*'+(cn?' - '+cn:'')+'\nLoan: '+f(P)+' @ '+R+'%\nPhase 1 EMI: *'+f(e1)+'*\nPhase 2 EMI: *'+f(e2)+'*\nTotal Interest: '+f(totI);
+  }else{
+    totY=Math.max(1,parseInt(document.getElementById('dy').value)||1);
+    var tm=totY*12, dr=P/tm, f1=dr+P*r, f2=dr+dr*r;
+    document.getElementById('l1').innerText='1st Month किस्त';
+    document.getElementById('v1').innerText=f(f1);
+    document.getElementById('l2').innerText='Last Month किस्त';
+    document.getElementById('v2').innerText=f(f2);
+    document.getElementById('nEmi').innerText=f(pmt(r,tm,P));
+    var b2=P;
+    for(var y=1;y<=totY;y++){
+      var yi=0, fe=dr+b2*r;
+      for(var m=0;m<12;m++){yi+=b2*r;b2=Math.max(0,b2-dr)}
+      totI+=yi;
+      rows+='<tr><td>Yr '+y+'</td><td>Dropline</td><td>~'+f(fe)+'</td><td>'+f(yi)+'</td><td>'+f(b2)+'</td></tr>';
     }
-
-    function switchMode(mode) {
-      currentMode = mode;
-      document.getElementById('tabHybrid').classList.toggle('active', mode === 'hybrid');
-      document.getElementById('tabDropline').classList.toggle('active', mode === 'dropline');
-
-      if (mode === 'hybrid') {
-        document.getElementById('hybridInputs').classList.remove('hidden');
-        document.getElementById('presetRow').classList.remove('hidden');
-        document.getElementById('droplineInputs').classList.add('hidden');
-        document.getElementById('hybridHero').classList.remove('hidden');
-        document.getElementById('droplineHero').classList.add('hidden');
-        document.getElementById('rowSaving').classList.remove('hidden');
-      } else {
-        document.getElementById('hybridInputs').classList.add('hidden');
-        document.getElementById('presetRow').classList.add('hidden');
-        document.getElementById('droplineInputs').classList.remove('hidden');
-        document.getElementById('hybridHero').classList.add('hidden');
-        document.getElementById('droplineHero').classList.remove('hidden');
-        document.getElementById('rowSaving').classList.add('hidden');
-      }
-      calculate();
-    }
-
-    function calcPMT(rMonthly, nMonths, pv) {
-      if (nMonths <= 0) return 0;
-      if (rMonthly === 0) return pv / nMonths;
-      var x = Math.pow(1 + rMonthly, nMonths);
-      return (pv * rMonthly * x) / (x - 1);
-    }
-
-    function calculate() {
-      var P = Math.max(0, parseFloat(document.getElementById('amount').value) || 0);
-      var R = Math.max(0, parseFloat(document.getElementById('rate').value) || 0);
-      var pf = Math.max(0, parseFloat(document.getElementById('pfRate').value) || 0);
-      var amc = Math.max(0, parseFloat(document.getElementById('amcRate').value) || 0);
-      var cust = document.getElementById('custName').value.trim();
-      var rM = R / 100 / 12;
-
-      var totalYears = 0;
-      var totalInterest = 0;
-      var scheduleHTML = '';
-      scheduleRowsData = [];
-
-      if (currentMode === 'hybrid') {
-        var y1 = Math.max(0, parseInt(document.getElementById('ioYears').value, 10) || 0);
-        var y2 = Math.max(1, parseInt(document.getElementById('emiYears').value, 10) || 1);
-        totalYears = y1 + y2;
-
-        var p1Emi = P * rM;
-        var p2Emi = calcPMT(rM, y2 * 12, P);
-        var normEmi = calcPMT(rM, totalYears * 12, P);
-
-        document.getElementById('lblP1').innerText = 'Phase 1 EMI (पहले ' + y1 + ' साल)';
-        document.getElementById('valP1').innerText = fmtINR(p1Emi);
-        document.getElementById('lblP2').innerText = 'Phase 2 EMI (अगले ' + y2 + ' साल)';
-        document.getElementById('valP2').innerText = fmtINR(p2Emi);
-        document.getElementById('valNormalEmi').innerText = fmtINR(normEmi) + ' / माह';
-
-        var diff = normEmi - p1Emi;
-        document.getElementById('valSaving').innerText = diff >= 0 ? (fmtINR(diff) + ' / माह कम') : (fmtINR(Math.abs(diff)) + ' / माह ज्यादा');
-
-        var bal = P;
-        for (var yr = 1; yr <= totalYears; yr++) {
-          var yrInt = 0;
-          var yrEmi = yr <= y1 ? p1Emi : p2Emi;
-          for (var m = 1; m <= 12; m++) {
-            var mInt = bal * rM;
-            yrInt += mInt;
-            if (yr > y1) {
-              var mPrin = Math.min(bal, p2Emi - mInt);
-              bal = Math.max(0, bal - mPrin);
-            }
-          }
-          totalInterest += yrInt;
-          var phaseLabel = yr <= y1 ? 'Interest Only' : 'EMI Phase';
-          scheduleRowsData.push({ yr: yr, phase: phaseLabel, emi: yrEmi, interest: yrInt, balance: bal });
-          var tag = yr <= y1 ? '<span class="phase-tag p1">Interest Only</span>' : '<span class="phase-tag p2">EMI Phase</span>';
-          scheduleHTML += '<tr><td><strong>Yr ' + yr + '</strong></td><td style="text-align:center;">' + tag + '</td><td>' + fmtINR(yrEmi) + '</td><td>' + fmtINR(yrInt) + '</td><td><strong>' + fmtINR(bal) + '</strong></td></tr>';
-        }
-
-        var flatCalc = (P > 0 && totalYears > 0) ? ((totalInterest / P / totalYears) * 100).toFixed(2) : '0.00';
-        lastSummaryText = '*Flexi Hybrid Loan (' + y1 + '+' + y2 + ' Plan) Quote*' + (cust ? ' - ' + cust : '') + '\n' +
-          '• लोन अमाउंट: ' + fmtINR(P) + '\n' +
-          '• ब्याज दर: ' + R.toFixed(2) + '% Reducing (Flat ~' + flatCalc + '%)\n' +
-          '• पहले ' + y1 + ' साल EMI (सिर्फ ब्याज): *' + fmtINR(p1Emi) + '/माह*\n' +
-          '• अगले ' + y2 + ' साल EMI (मूलधन+ब्याज): *' + fmtINR(p2Emi) + '/माह*\n' +
-          '• कुल ब्याज (' + totalYears + ' साल): ' + fmtINR(totalInterest);
-
-      } else {
-        totalYears = Math.max(1, parseInt(document.getElementById('dlYears').value, 10) || 1);
-        var totalMonths = totalYears * 12;
-        var monthlyDrop = P / totalMonths;
-        var firstInst = monthlyDrop + (P * rM);
-        var lastInst = monthlyDrop + (monthlyDrop * rM);
-        var normEmiDl = calcPMT(rM, totalMonths, P);
-
-        document.getElementById('valDlFirst').innerText = fmtINR(firstInst);
-        document.getElementById('valDlLast').innerText = fmtINR(lastInst);
-        document.getElementById('valNormalEmi').innerText = fmtINR(normEmiDl) + ' / माह';
-
-        var balDl = P;
-        for (var yrDl = 1; yrDl <= totalYears; yrDl++) {
-          var yrIntDl = 0;
-          var yrFirstEmi = monthlyDrop + (balDl * rM);
-          for (var mDl = 1; mDl <= 12; mDl++) {
-            var mIntDl = balDl * rM;
-            yrIntDl += mIntDl;
-            balDl = Math.max(0, balDl - monthlyDrop);
-          }
-          totalInterest += yrIntDl;
-          scheduleRowsData.push({ yr: yrDl, phase: 'Dropline OD', emi: yrFirstEmi, interest: yrIntDl, balance: balDl });
-          scheduleHTML += '<tr><td><strong>Yr ' + yrDl + '</strong></td><td style="text-align:center;"><span class="phase-tag p2">Dropline</span></td><td>~' + fmtINR(yrFirstEmi) + '</td><td>' + fmtINR(yrIntDl) + '</td><td><strong>' + fmtINR(balDl) + '</strong></td></tr>';
-        }
-
-        lastSummaryText = '*Dropline Overdraft (' + totalYears + ' Years) Quote*' + (cust ? ' - ' + cust : '') + '\n' +
-          '• OD लिमिट: ' + fmtINR(P) + '\n' +
-          '• ब्याज दर: ' + R.toFixed(2) + '% Reducing\n' +
-          '• 1st Month किस्त: *' + fmtINR(firstInst) + '*\n' +
-          '• Last Month किस्त: *' + fmtINR(lastInst) + '*\n' +
-          '• कुल ब्याज: ' + fmtINR(totalInterest);
-      }
-
-      var flatRate = (P > 0 && totalYears > 0) ? (totalInterest / P / totalYears) * 100 : 0;
-      var totalFees = (P * (pf / 100)) + (P * (amc / 100) * totalYears);
-
-      document.getElementById('valRedRate').innerText = R.toFixed(2) + '% p.a.';
-      document.getElementById('valFlatRate').innerText = flatRate.toFixed(2) + '% p.a.';
-      document.getElementById('valTotInt').innerText = fmtINR(totalInterest);
-      document.getElementById('valFees').innerText = fmtINR(totalFees);
-      document.getElementById('valTotPay').innerText = fmtINR(P + totalInterest);
-      document.getElementById('scheduleBody').innerHTML = scheduleHTML;
-    }
-
-    function showToast(msg) {
-      var t = document.getElementById('toast');
-      t.innerText = msg;
-      t.classList.add('show');
-      setTimeout(function() { t.classList.remove('
+    msg='*Dropline OD ('+totY+' Yrs) Quote*'+(cn?' - '+cn:'')+'\nLimit: '+f(P)+' @ '+R+'%\n1st EMI: *'+f(f1)+'*\nLast EMI: *'+f(f2)+'*\nTotal Interest: '+f(totI);
+  }
+  var fl=(P>0&&totY>0)?(totI/P/totY*100):0;
+  var fees=P*(pf/100)+P*(amc/100)*totY;
+  document.getElementById('flt').innerText=fl.toFixed(2)+'% p.a.';
+  document.getElementById('tInt').innerText=f(totI);
+  document.getElementById('tFee').innerText=f(fees);
+  document.getElementById('tPay').innerText=f(P+totI);
+  document.getElementById('tb').innerHTML=rows;
+}
+function copyAll(){var t=document.createElement('textarea');t.value=msg;document.body.appendChild(t);t.select();document.execCommand('copy');document.body.removeChild(t);alert('Quote कॉपी हो गया!')}
+function waShare(){copyAll();location.href='https://wa.me/?text='+encodeURIComponent(msg)}
+calc();
+</script>
+</body>
+</html>
