@@ -185,20 +185,6 @@
       font-size: 13px; font-weight: 600; opacity: 0; transition: 0.3s; pointer-events: none; z-index: 100;
     }
     #toast.show { opacity: 1; }
-    #quoteModal {
-      position: fixed; inset: 0; background: rgba(15,23,42,0.75); z-index: 200;
-      display: none; align-items: center; justify-content: center; padding: 16px;
-    }
-    #quoteModal.open { display: flex; }
-    .modal-box {
-      background: #fff; border-radius: 16px; max-width: 520px; width: 100%;
-      max-height: 85vh; overflow-y: auto; padding: 18px;
-    }
-    .modal-pre {
-      background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 10px;
-      padding: 12px; font-size: 12px; white-space: pre-wrap; line-height: 1.5;
-      color: #0f172a; margin: 12px 0;
-    }
   </style>
 </head>
 <body>
@@ -215,7 +201,7 @@
     <div class="card">
       <div class="card-title">
         <span>कस्टमर लोन डिटेल्स डालें</span>
-        <span style="color:#16a34a; font-size:11px;" id="engineStatus">● Live Ready</span>
+        <span style="color:#d97706; font-size:11px;">● Editable</span>
       </div>
 
       <div id="presetRow" class="presets">
@@ -226,7 +212,7 @@
       </div>
 
       <div class="input-group">
-        <label>कस्टमर का नाम (Customer Name - Quote के लिए)</label>
+        <label>कस्टमर का नाम (Customer Name - PDF Quote के लिए)</label>
         <input type="text" id="custName" class="input-box" style="background:#f8fafc; border-color:#cbd5e1; color:#0f172a; font-weight:600;" placeholder="जैसे: राजेश शर्मा" />
       </div>
 
@@ -273,12 +259,12 @@
       <div class="hero-grid" id="hybridHero">
         <div class="hero-box highlight">
           <div class="hero-lbl" id="lblP1">Phase 1 EMI (पहले 3 साल)</div>
-          <div class="hero-val" id="valP1">--</div>
+          <div class="hero-val" id="valP1">₹11,667</div>
           <div class="hero-sub">केवल ब्याज (Interest Only)</div>
         </div>
         <div class="hero-box">
           <div class="hero-lbl" id="lblP2">Phase 2 EMI (अगले 6 साल)</div>
-          <div class="hero-val" id="valP2">--</div>
+          <div class="hero-val" id="valP2">₹20,606</div>
           <div class="hero-sub">मूलधन + ब्याज (Principal + Int)</div>
         </div>
       </div>
@@ -286,12 +272,12 @@
       <div class="hero-grid hidden" id="droplineHero">
         <div class="hero-box highlight">
           <div class="hero-lbl">पहले महीने की किस्त (1st Month)</div>
-          <div class="hero-val" id="valDlFirst">--</div>
+          <div class="hero-val" id="valDlFirst">₹22,083</div>
           <div class="hero-sub">Fixed Principal + Max Interest</div>
         </div>
         <div class="hero-box">
           <div class="hero-lbl">आखिरी महीने की किस्त (Last Month)</div>
-          <div class="hero-val" id="valDlLast">--</div>
+          <div class="hero-val" id="valDlLast">₹10,538</div>
           <div class="hero-sub">हर महीने किस्त घटती जाएगी</div>
         </div>
       </div>
@@ -301,36 +287,36 @@
       <div class="card-title"><span>पूरा विश्लेषण (Flat vs Reducing & Cost)</span></div>
       <div class="metric-row">
         <span>सामान्य टर्म लोन EMI (तुलना के लिए)</span>
-        <strong id="valNormalEmi">--</strong>
+        <strong id="valNormalEmi">₹16,334 / माह</strong>
       </div>
       <div class="metric-row" id="rowSaving">
         <span>शुरुआती वर्षों में मासिक कैश-फ्लो बचत</span>
-        <span class="badge-green" id="valSaving">--</span>
+        <span class="badge-green" id="valSaving">₹4,667 / माह कम</span>
       </div>
       <div class="metric-row">
         <span>रिड्यूसिंग ब्याज दर (Reducing Rate)</span>
-        <strong id="valRedRate">--</strong>
+        <strong id="valRedRate">14.00% p.a.</strong>
       </div>
       <div class="metric-row">
         <span>समतुल्य फ्लैट रेट (Equivalent Flat Rate)</span>
-        <span class="badge-green" id="valFlatRate">--</span>
+        <span class="badge-green" id="valFlatRate">10.04% p.a.</span>
       </div>
       <div class="metric-row">
         <span>कुल ब्याज भुगतान (Total Interest)</span>
-        <strong id="valTotInt">--</strong>
+        <strong id="valTotInt">₹9,03,632</strong>
       </div>
       <div class="metric-row">
         <span>प्रोसेसिंग फीस + कुल AMC (अनुमानित)</span>
-        <strong id="valFees">--</strong>
+        <strong id="valFees">₹42,500</strong>
       </div>
       <div class="metric-row">
         <span>कुल रीपेमेंट (मूलधन + ब्याज)</span>
-        <strong id="valTotPay">--</strong>
+        <strong id="valTotPay">₹19,03,632</strong>
       </div>
 
       <div class="btn-row">
-        <button type="button" class="btn btn-wa" id="btnWa">📲 WhatsApp Share</button>
-        <button type="button" class="btn btn-pdf" id="btnPdf">📄 View / Save Quote</button>
+        <button type="button" class="btn btn-wa" id="btnWa">📲 WhatsApp Pitch</button>
+        <button type="button" class="btn btn-pdf" id="btnPdf">📥 Download PDF Quote</button>
       </div>
     </div>
 
@@ -357,29 +343,18 @@
     </div>
   </div>
 
-  <div id="quoteModal">
-    <div class="modal-box">
-      <div style="display:flex; justify-content:space-between; align-items:center;">
-        <strong style="font-size:16px; color:#0f172a;">Customer Loan Quotation</strong>
-        <button type="button" id="closeModal" style="border:none; background:#e2e8f0; padding:6px 12px; border-radius:8px; font-weight:700;">✕ Close</button>
-      </div>
-      <div class="modal-pre" id="modalQuoteText"></div>
-      <div class="btn-row">
-        <button type="button" class="btn btn-wa" id="modalWaBtn">📲 Send on WhatsApp</button>
-        <button type="button" class="btn btn-pdf" id="modalCopyBtn">📋 Copy Quotation</button>
-      </div>
-    </div>
-  </div>
-
-  <div id="toast">कॉपी हो गया!</div>
+  <div id="toast">कस्टमर पिच कॉपी हो गई! WhatsApp पर Paste करें।</div>
 
   <script>
     var currentMode = 'hybrid';
     var lastSummaryText = '';
-    var fullQuoteText = '';
+    var scheduleRowsData = [];
 
     function fmtINR(num) {
       return '₹' + Math.round(num).toLocaleString('en-IN');
+    }
+    function fmtPDF(num) {
+      return 'Rs. ' + Math.round(num).toLocaleString('en-IN');
     }
 
     function switchMode(mode) {
@@ -423,7 +398,7 @@
       var totalYears = 0;
       var totalInterest = 0;
       var scheduleHTML = '';
-      var scheduleTextLines = [];
+      scheduleRowsData = [];
 
       if (currentMode === 'hybrid') {
         var y1 = Math.max(0, parseInt(document.getElementById('ioYears').value, 10) || 0);
@@ -456,10 +431,10 @@
             }
           }
           totalInterest += yrInt;
-          var phaseShort = yr <= y1 ? 'Interest Only' : 'EMI Phase';
+          var phaseLabel = yr <= y1 ? 'Interest Only' : 'EMI Phase';
+          scheduleRowsData.push({ yr: yr, phase: phaseLabel, emi: yrEmi, interest: yrInt, balance: bal });
           var tag = yr <= y1 ? '<span class="phase-tag p1">Interest Only</span>' : '<span class="phase-tag p2">EMI Phase</span>';
           scheduleHTML += '<tr><td><strong>Yr ' + yr + '</strong></td><td style="text-align:center;">' + tag + '</td><td>' + fmtINR(yrEmi) + '</td><td>' + fmtINR(yrInt) + '</td><td><strong>' + fmtINR(bal) + '</strong></td></tr>';
-          scheduleTextLines.push('Yr ' + yr + ' (' + phaseShort + '): EMI ' + fmtINR(yrEmi) + ' | Bal: ' + fmtINR(bal));
         }
 
         var flatCalc = (P > 0 && totalYears > 0) ? ((totalInterest / P / totalYears) * 100).toFixed(2) : '0.00';
@@ -492,8 +467,31 @@
             balDl = Math.max(0, balDl - monthlyDrop);
           }
           totalInterest += yrIntDl;
+          scheduleRowsData.push({ yr: yrDl, phase: 'Dropline OD', emi: yrFirstEmi, interest: yrIntDl, balance: balDl });
           scheduleHTML += '<tr><td><strong>Yr ' + yrDl + '</strong></td><td style="text-align:center;"><span class="phase-tag p2">Dropline</span></td><td>~' + fmtINR(yrFirstEmi) + '</td><td>' + fmtINR(yrIntDl) + '</td><td><strong>' + fmtINR(balDl) + '</strong></td></tr>';
-          scheduleTextLines.push('Yr ' + yrDl + ' (Dropline): ~' + fmtINR(yrFirstEmi) + ' | Bal: ' + fmtINR(balDl));
         }
 
         lastSummaryText = '*Dropline Overdraft (' + totalYears + ' Years) Quote*' + (cust ? ' - ' + cust : '') + '\n' +
+          '• OD लिमिट: ' + fmtINR(P) + '\n' +
+          '• ब्याज दर: ' + R.toFixed(2) + '% Reducing\n' +
+          '• 1st Month किस्त: *' + fmtINR(firstInst) + '*\n' +
+          '• Last Month किस्त: *' + fmtINR(lastInst) + '*\n' +
+          '• कुल ब्याज: ' + fmtINR(totalInterest);
+      }
+
+      var flatRate = (P > 0 && totalYears > 0) ? (totalInterest / P / totalYears) * 100 : 0;
+      var totalFees = (P * (pf / 100)) + (P * (amc / 100) * totalYears);
+
+      document.getElementById('valRedRate').innerText = R.toFixed(2) + '% p.a.';
+      document.getElementById('valFlatRate').innerText = flatRate.toFixed(2) + '% p.a.';
+      document.getElementById('valTotInt').innerText = fmtINR(totalInterest);
+      document.getElementById('valFees').innerText = fmtINR(totalFees);
+      document.getElementById('valTotPay').innerText = fmtINR(P + totalInterest);
+      document.getElementById('scheduleBody').innerHTML = scheduleHTML;
+    }
+
+    function showToast(msg) {
+      var t = document.getElementById('toast');
+      t.innerText = msg;
+      t.classList.add('show');
+      setTimeout(function() { t.classList.remove('
