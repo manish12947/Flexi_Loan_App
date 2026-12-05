@@ -1,0 +1,10 @@
+{
+  "name": "Flexi Loan & OD EMI Calculator",
+  "short_name": "Flexi OD Calc",
+  "start_url": "index.html",
+  "display": "standalone",
+  "background_color": "#0f172a",
+  "theme_color": "#0f172a",
+  "orientation": "portrait",
+  "description": "Calculate Flexi Hybrid (Interest-Only + EMI), Dropline Overdraft, Flat vs Reducing Interest Rates."
+}
