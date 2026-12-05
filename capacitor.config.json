@@ -1,0 +1,6 @@
+{
+  "appId": "com.manish.flexiloancalculator",
+  "appName": "Flexi Loan & OD Calculator",
+  "webDir": "www",
+  "bundledWebRuntime": false
+}

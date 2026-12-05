@@ -1,0 +1,16 @@
+{
+  "name": "flexi-loan-od-calculator",
+  "version": "1.0.0",
+  "description": "Android App Bundle & APK source for Flexi Hybrid Loan & Dropline OD Calculator",
+  "scripts": {
+    "sync": "npx cap sync android",
+    "open": "npx cap open android"
+  },
+  "dependencies": {
+    "@capacitor/android": "^6.0.0",
+    "@capacitor/core": "^6.0.0"
+  },
+  "devDependencies": {
+    "@capacitor/cli": "^6.0.0"
+  }
+}
